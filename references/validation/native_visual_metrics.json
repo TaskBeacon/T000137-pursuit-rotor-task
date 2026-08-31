@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "assertions": 1020,
+  "rows": 8,
+  "coverage": [
+    0.9879460500087588,
+    0.9836757000302896,
+    0.9832302499562502,
+    0.9828713999595492,
+    0.9835987500846386,
+    0.983384900027886,
+    0.9833577499957756,
+    0.983425350044854
+  ],
+  "rms": [
+    261.65685409407337,
+    264.3457581778703,
+    264.19466570502067,
+    264.0813559038165,
+    264.23686955142813,
+    264.1154008917198,
+    264.0195344058871,
+    264.1097055864922
+  ],
+  "source_csv": "T000137-pursuit-rotor-task\\outputs\\native_visual\\sub-137_task_Pursuit Rotor_20260831_080902.csv",
+  "input": "Win32 SetCursorPos automated OS movement, not human skill",
+  "duration": "short diagnostic 2s tracking, not production15s"
+}

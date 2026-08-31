@@ -1,0 +1,12 @@
+[task-build] task=E:\Taskbeacon\T000137-pursuit-rotor-task
+[task-build] PASS
+[task-build] WARN
+  - .gitignore should include outputs/*
+  - .gitignore should include !/outputs/.gitkeep
+  - README.md missing recommended heading: ### Block-Level Flow
+  - README.md missing recommended heading: ### Trial-Level Flow
+  - README.md missing recommended heading: ### Controller Logic
+  - README.md missing recommended heading: ### a. Subject Info
+  - README.md missing recommended heading: ### b. Window Settings
+  - README.md missing recommended heading: ### c. Stimuli
+  - README.md missing recommended heading: ### d. Timing

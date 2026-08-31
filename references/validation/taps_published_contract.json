@@ -1,0 +1,122 @@
+{
+  "task_dir": "E:\\Taskbeacon\\T000137-pursuit-rotor-task",
+  "contracts_version": "v0.2.0",
+  "summary": {
+    "pass": 9,
+    "warn": 5,
+    "fail": 0
+  },
+  "results": [
+    {
+      "name": "taskbeacon",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "required_files",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "gitignore",
+      "status": "WARN",
+      "messages": [
+        "WARN: .gitignore missing recommended ignore rule group 'mypy_cache' (any of: ['.mypy_cache/', '/.mypy_cache/'])",
+        "WARN: .gitignore missing recommended ignore rule group 'venv' (any of: ['.venv/', '/.venv/', 'venv/', '/venv/'])"
+      ],
+      "suggestions": [
+        "Add recommended .gitignore housekeeping rules for cleaner task repos."
+      ]
+    },
+    {
+      "name": "config_base",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "config_qa",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "config_scripted_sim",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "config_sampler_sim",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "responder_plugin",
+      "status": "WARN",
+      "messages": [
+        "WARN: Responder class 'TaskSamplerResponder' missing optional lifecycle method: start_session()",
+        "WARN: Responder class 'TaskSamplerResponder' missing optional lifecycle method: on_feedback()",
+        "WARN: Responder class 'TaskSamplerResponder' missing optional lifecycle method: end_session()"
+      ],
+      "suggestions": [
+        "Prefer task-local responder classes in responders/ and include optional lifecycle methods for sampler/session consistency."
+      ]
+    },
+    {
+      "name": "runtime_main",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "responder_context",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "readme_meta",
+      "status": "WARN",
+      "messages": [
+        "WARN: Missing recommended README subsection heading: ### Block-Level Flow",
+        "WARN: Missing recommended README subsection heading: ### Trial-Level Flow",
+        "WARN: Missing recommended README subsection heading: ### Controller Logic",
+        "WARN: Missing recommended README subsection heading: ### a. Subject Info",
+        "WARN: Missing recommended README subsection heading: ### b. Window Settings",
+        "WARN: Missing recommended README subsection heading: ### c. Stimuli",
+        "WARN: Missing recommended README subsection heading: ### d. Timing"
+      ],
+      "suggestions": []
+    },
+    {
+      "name": "changelog",
+      "status": "WARN",
+      "messages": [
+        "WARN: Missing recommended changelog section: Changed",
+        "WARN: Missing recommended changelog section: Fixed"
+      ],
+      "suggestions": []
+    },
+    {
+      "name": "reference_artifacts",
+      "status": "PASS",
+      "messages": [],
+      "suggestions": []
+    },
+    {
+      "name": "artifacts",
+      "status": "WARN",
+      "messages": [
+        "WARN: outputs/sim not found; sim artifact checks skipped."
+      ],
+      "suggestions": [
+        "Run representative QA/sim sessions so artifact conventions are exercised."
+      ]
+    }
+  ],
+  "exit_code": 0
+}

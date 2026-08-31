@@ -1,0 +1,2 @@
+# Preserve original validation exports/logs byte-for-byte across platforms.
+/references/validation/* -text

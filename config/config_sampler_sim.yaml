@@ -1,0 +1,213 @@
+subinfo_fields:
+- name: subject_id
+  type: int
+  constraints:
+    min: 101
+    max: 999
+    digits: 3
+subinfo_mapping:
+  subject_id: 被试编号（3位数字）
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: '{field} 输入无效'
+window:
+  size:
+  - 1000
+  - 800
+  units: pix
+  screen: 0
+  bg_color: '#30343b'
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+task:
+  task_name: Pursuit Rotor
+  save_path: ./outputs/human
+  language: Chinese
+  voice_enabled: false
+  voice_name: zh-CN-YunyangNeural
+  total_blocks: 2
+  total_trials: 6
+  trial_per_block: 3
+  conditions:
+  - acquisition
+  - retention
+  condition_weights: null
+  key_list:
+  - space
+  continue_key: space
+  seed_mode: same_across_sub
+  overall_seed: 137031
+  delta: 0
+  orbit_radius: 253
+  target_radius: 25
+  rotations_per_second: 0.13
+  max_gap_s: 0.1
+  summary_min_coverage: 0.95
+  device_description: operator_not_recorded
+  mouse_hand: operator_not_recorded
+  acceleration_setting: operator_not_recorded
+  coordinate_units: software_px
+  protocol_version: mouse-adaptation-v1
+timing:
+  ready_duration: 0.1
+  tracking_duration: 0.5
+  iti_duration: 0.1
+  retention_rest_duration: 0.25
+stimuli:
+  instruction:
+    type: text
+    font: SimHei
+    text: '旋转目标追踪
+
+
+      用同一只鼠标、同一只手追踪红色圆点；过程中不要改变鼠标设置。
+
+      红点沿圆周顺时针运动，请尽量让白色光标留在红点里面。
+
+      不需要按住鼠标按键。先完成四段追踪，每段十五秒。
+
+      随后休息六十秒，再完成四段。短暂准备结束后红点自动开始移动。
+
+      休息时放松，不练习追踪。全程请勿切换窗口或改变窗口大小。
+
+
+      这是鼠标适配任务，不能与机械转盘常模直接比较。
+
+      按空格键开始；追踪时可按 Esc 中止。'
+    color: white
+    height: 24
+    wrapWidth: 900
+    pos:
+    - 0
+    - 0
+  ready_acquisition:
+    type: text
+    font: SimHei
+    text: 准备练习：将光标放到上方红点内
+    color: white
+    height: 22
+    wrapWidth: 900
+    pos:
+    - 0
+    - 340
+  ready_retention:
+    type: text
+    font: SimHei
+    text: 休息后追踪：将光标放到上方红点内
+    color: white
+    height: 22
+    wrapWidth: 900
+    pos:
+    - 0
+    - 340
+  tracking_label:
+    type: text
+    font: SimHei
+    text: 尽量让白色光标保持在移动红点内
+    color: white
+    height: 22
+    wrapWidth: 900
+    pos:
+    - 0
+    - 340
+  ring:
+    type: circle
+    radius: 253
+    fillColor: null
+    lineColor: '#929aa6'
+    lineWidth: 1
+    units: pix
+    pos:
+    - 0
+    - 0
+  target:
+    type: circle
+    radius: 25
+    fillColor: '#ef4444'
+    lineColor: null
+    units: pix
+    pos:
+    - 0
+    - 253
+  cursor:
+    type: circle
+    radius: 3
+    fillColor: white
+    lineColor: black
+    lineWidth: 1
+    units: pix
+    pos:
+    - 0
+    - 0
+  iti:
+    type: text
+    font: SimHei
+    text: '短暂休息
+
+
+      请放松鼠标手，下一段会自动开始。'
+    color: white
+    height: 24
+    wrapWidth: 900
+    pos:
+    - 0
+    - 0
+  retention_rest:
+    type: text
+    font: SimHei
+    text: 验证用缩短休息；非研究时长。
+    color: white
+    height: 24
+    wrapWidth: 900
+    pos:
+    - 0
+    - 0
+  good_bye:
+    type: text
+    font: SimHei
+    text: '任务完成，谢谢参与。
+
+
+      本任务记录追踪表现，不提供机械转盘常模评分。
+
+      按空格键结束并保存数据。'
+    color: white
+    height: 24
+    wrapWidth: 900
+    pos:
+    - 0
+    - 0
+triggers:
+  map:
+    experiment_start: 1
+    experiment_end: 2
+    ready: 10
+    acquisition_onset: 20
+    acquisition_offset: 21
+    retention_onset: 30
+    retention_offset: 31
+    rest: 40
+  driver:
+    type: mock
+  policy:
+    strict: false
+  timing:
+    post_delay_s: 0.0
+sim:
+  output_dir: outputs/sampler_sim
+  seed: 137031
+  participant_id: synthetic137
+  session_id: sampler_sim
+  log_path: outputs/sampler_sim/sim_events.jsonl
+  policy: strict
+  default_rt_s: 0.05
+  clamp_rt: true
+  enable_scaling: false
+  timing_scale: 1
+  min_frames: 2
+  responder:
+    type: responders.task_sampler:TaskSamplerResponder
+    kwargs:
+      profile: mixed

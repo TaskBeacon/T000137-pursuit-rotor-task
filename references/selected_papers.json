@@ -1,0 +1,67 @@
+[
+  {
+    "id": "A",
+    "title": "Acquisition of motor skill: II. Rotary pursuit performance with continuous practice before and after a single rest",
+    "authors": [],
+    "year": 1947,
+    "journal": "Journal of Experimental Psychology",
+    "doi_or_url": "https://pubmed.ncbi.nlm.nih.gov/20267831/",
+    "citation_count": 0,
+    "is_high_impact": false,
+    "open_access": false,
+    "used_for": [
+      "primary_protocol_source",
+      "historical_paradigm"
+    ],
+    "parameter_bindings": {},
+    "notes": "Supplied primary; only APA publisher preview page393 and abstract verified, not full methods. DOI10.1037/h0054334; no exact mechanical parameters inferred from ambiguous OCR.",
+    "source_kind": "url",
+    "source_locator": "https://pubmed.ncbi.nlm.nih.gov/20267831/",
+    "attachments": {
+      "paper_pdf": null,
+      "methods_path": null
+    }
+  },
+  {
+    "id": "Z",
+    "title": "Age-related changes in motor planning for prior intentions: a mouse tracking reach-to-click task",
+    "authors": [
+      "Shujing Zhang",
+      "Kate Wilmut",
+      "Kaiyu Zhang",
+      "Shan Wang"
+    ],
+    "year": 2024,
+    "journal": "Frontiers in Psychology",
+    "doi_or_url": "https://doi.org/10.3389/fpsyg.2024.1323798",
+    "citation_count": 0,
+    "is_high_impact": false,
+    "open_access": true,
+    "used_for": [
+      "section2.3.3 mouse pursuit geometry and four15s battery"
+    ],
+    "notes": "Full primary methods accessed2026-08-31 via PMC10983849. Citation count not verified; zero is generator sentinel, not a claim of zero citations. Other main-task parameters are not transferred to pursuit.",
+    "parameter_bindings": {}
+  },
+  {
+    "id": "F",
+    "title": "Tracking stress via the computer mouse? Promises and challenges of a potential behavioral stress marker",
+    "authors": [
+      "Paul Freihaut",
+      "Anja S. Goeritz",
+      "Christoph Rockstroh",
+      "Johannes Blum"
+    ],
+    "year": 2021,
+    "journal": "Behavior Research Methods",
+    "doi_or_url": "https://doi.org/10.3758/s13428-021-01568-8",
+    "citation_count": 0,
+    "is_high_impact": false,
+    "open_access": true,
+    "used_for": [
+      "computer circular continuous tracking; device/measurement limitations"
+    ],
+    "notes": "Full author PDF accessed2026-08-31 https://www.goeritz.net/Freihaut2021_Article_TrackingStressViaTheComputerMo.pdf . Different25s/stress/enter-start/inside-to-outside ratio protocol NOT copied. Citation count not verified; zero sentinel.",
+    "parameter_bindings": {}
+  }
+]

@@ -1,0 +1,24 @@
+id: T000137
+slug: pursuit-rotor-task
+title: Pursuit Rotor
+acquisition: behavior
+variant: baseline
+license: MIT
+language: Chinese
+canonical: true
+cognitive_domain:
+- motor-learning
+- continuous-tracking
+maturity: smoke_tested
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: psyflow
+  entrypoint: main.py
+evidence:
+- https://doi.org/10.1037/h0054334
+- https://doi.org/10.3389/fpsyg.2024.1323798
+maintainer:
+- TaskBeacon

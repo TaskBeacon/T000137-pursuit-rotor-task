@@ -1,0 +1,35 @@
+[taps-validate] task=E:\Taskbeacon\T000137-pursuit-rotor-task contracts=v0.2.0
++ [PASS] taskbeacon
++ [PASS] required_files
+! [WARN] gitignore
+  - WARN: .gitignore missing recommended ignore rule group 'mypy_cache' (any of: ['.mypy_cache/', '/.mypy_cache/'])
+  - WARN: .gitignore missing recommended ignore rule group 'venv' (any of: ['.venv/', '/.venv/', 'venv/', '/venv/'])
+  suggestion: Add recommended .gitignore housekeeping rules for cleaner task repos.
++ [PASS] config_base
++ [PASS] config_qa
++ [PASS] config_scripted_sim
++ [PASS] config_sampler_sim
+! [WARN] responder_plugin
+  - WARN: Responder class 'TaskSamplerResponder' missing optional lifecycle method: start_session()
+  - WARN: Responder class 'TaskSamplerResponder' missing optional lifecycle method: on_feedback()
+  - WARN: Responder class 'TaskSamplerResponder' missing optional lifecycle method: end_session()
+  suggestion: Prefer task-local responder classes in responders/ and include optional lifecycle methods for sampler/session consistency.
++ [PASS] runtime_main
++ [PASS] responder_context
+! [WARN] readme_meta
+  - WARN: Missing recommended README subsection heading: ### Block-Level Flow
+  - WARN: Missing recommended README subsection heading: ### Trial-Level Flow
+  - WARN: Missing recommended README subsection heading: ### Controller Logic
+  - WARN: Missing recommended README subsection heading: ### a. Subject Info
+  - WARN: Missing recommended README subsection heading: ### b. Window Settings
+  - WARN: Missing recommended README subsection heading: ### c. Stimuli
+  - WARN: Missing recommended README subsection heading: ### d. Timing
+! [WARN] changelog
+  - WARN: Missing recommended changelog section: Changed
+  - WARN: Missing recommended changelog section: Fixed
++ [PASS] reference_artifacts
+! [WARN] artifacts
+  - WARN: outputs/sim not found; sim artifact checks skipped.
+  suggestion: Run representative QA/sim sessions so artifact conventions are exercised.
+[taps-validate] summary: PASS=9 WARN=5 FAIL=0
+[taps-validate] report_json=E:\Taskbeacon\T000137-pursuit-rotor-task\references\validation\taps_published_contract.json
