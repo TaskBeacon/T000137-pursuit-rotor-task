@@ -17,7 +17,8 @@ def run(options):
     ctx=context_from_config(task_dir=root,config=cfg,mode=options.mode) if options.mode in ('qa','sim') else None
     with runtime_context(ctx) if ctx else nullcontext():
         subject={'subject_id':137} if ctx else SubInfo(cfg['subform_config']).collect()
-        settings=TaskSettings.from_dict(cfg['task_config']);settings.add_subinfo(subject);validate_settings(settings,allow_short=bool(ctx))
+        settings=TaskSettings.from_dict(cfg['task_config']);settings.add_subinfo(subject);validate_settings(settings,cfg['stim_config'],allow_short=bool(ctx))
+        settings.run_mode=options.mode
         if ctx:
             ctx.output_dir.mkdir(parents=True,exist_ok=True)
             settings.save_path=str(ctx.output_dir)
@@ -52,7 +53,7 @@ def run(options):
                     rest.show(duration=settings.retention_rest_duration,onset_trigger=settings.triggers['rest']).to_dict(rows[-1])
                 Path(settings.res_file).parent.mkdir(parents=True,exist_ok=True)
                 pd.DataFrame(rows).to_csv(settings.res_file,index=False)
-            summary=session_summary(rows,settings.summary_min_coverage)
+            summary=session_summary(rows,settings.summary_min_coverage,settings.trials_per_block)
             for row in rows:row.update(summary)
             pd.DataFrame(rows).to_csv(settings.res_file,index=False)
             Path(settings.res_file).with_suffix('.summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False),encoding='utf8')

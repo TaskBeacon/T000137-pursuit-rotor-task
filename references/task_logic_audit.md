@@ -1,6 +1,6 @@
 # Pursuit Rotor pre-code task logic audit
 
-Created 2026-08-31 before any task implementation. Status: awaiting parent review.
+Created 2026-08-31 before any task implementation. Historical design record. See the 2026-12-12 implementation note below.
 
 ## 1. Paradigm Intent
 
@@ -34,7 +34,7 @@ Task summary compares acquisition4-acquisition1 (practice gain) and retention1-a
 
 ## 5. Stimulus Layout Plan
 
-Native window1000x800pix, graybackground; ring center(0,0), radius253; target radius25; whitecursor radius3. Text SimHei, ready/status centered at y340, height22, wrapWidth900. Ring+target fit within y±278. Instructions explicit newlines, max10lines. Web same CSS pixel geometry centered in available stage; minimum600x620 surface. Responsive CSS text does not alter pursuit geometry. Final plots must show actual circle target/cursor, no mechanical apparatus.
+Native window1000x800pix, graybackground; ring center(0,0), radius253; target radius25; whitecursor radius3. Text SimHei, ready/status centered at y340, height22, wrapWidth900. Ring+target fit within y±278. Instructions explicit newlines, max10lines. Web same CSS pixel geometry centered in available stage; minimum 600×650 CSS pixels in the final implementation. Responsive CSS text does not alter pursuit geometry. Final plots must show actual circle target/cursor, no mechanical apparatus.
 
 ## 6. Trigger Plan
 
@@ -48,4 +48,9 @@ Native new method can reuse PsyFlow responder adapter with valid_key pursuit and
 
 ## 8. Inference Log
 
-Explicit inferences: clockwise/topstart, guide ring/cursor styling, native/web softwarepixel alignment,2sready,5sbetween-trial rest,60sprincipalrest, repeat four-trialbattery, fixed-onset rather than enter-to-start,0.1sgapthreshold,0.95summarycoverage, left-hold time integration, device metadata. None is attributed as exact to A or Z. Requires parent approval before implementation and real validation of the proposed primitive.
+Explicit inferences: clockwise/topstart, guide ring/cursor styling, native/web softwarepixel alignment,2sready,5sbetween-trial rest,60sprincipalrest, repeat four-trialbattery, fixed-onset rather than enter-to-start,0.1sgapthreshold,0.95summarycoverage, left-hold time integration, device metadata. None is attributed as exact to A or Z. The implemented primitive and validation scope are documented in README.md.
+
+
+### 2026-12-12 implementation note
+
+Production uses acquisition 1, acquisition 4 and retention 1, selected by unique ordinal within each phase. Short validation sessions have three trials per phase, with acquisition 3 as the synthetic endpoint. Only completed, unaborted endpoints with finite coverage at or above the configured threshold and at most 1 contribute. Invalid TOT or RMS values suppress only that metric. Valid comparisons with unrelated endpoints are retained. Reduced rows now identify the subject and run mode. The web port reports demo runs separately from human mode.

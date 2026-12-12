@@ -1,12 +1,12 @@
 # Pursuit Rotor
 
-**T000137** · `pursuit-rotor-task` · behavior · Chinese/SimHei · v0.1.0 · 2026-08-31.
+**T000137** · `pursuit-rotor-task` · behavior · Chinese/SimHei · v0.1.0 · released 2026-08-31.
 
 | Metadata | Value |
 |---|---|
 | Name | Pursuit Rotor |
 | Version | 0.1.0 |
-| Date Updated | 2026-08-31 |
+| Date Updated | 2026-12-12 |
 | PsyFlow Version | 8cbafd341b48a762c26e4f726b7f8373f1b43d7a |
 | PsychoPy Version | 2025.2.4 |
 | Modality | behavior |
@@ -22,28 +22,51 @@ Requires PsyFlow's additive `capture_pointer_pursuit` API. The extension is publ
 
 ![Task Flow](task_flow.png)
 
-Instruction -> acquisition4trials -> fixed60srest -> retention4trials -> completion. Each trial:2sready ->15stracking ->5srest after trials1-3 only. Principal rest follows acquisition4, then retention1's2sready. No participant input shortens tracking/rest. Scheduled total after instruction is226s:120s tracking,16sready,30s shortrests,60s principalrest, plus software overhead.
+### Block-Level Flow
 
-Controller logic: no adaptive difficulty, feedback reward or randomized factors. Built-in BlockUnit schedules a single phase label in each chronological block. Trial IDs come from PsyFlow. Shared primitive owns pointer/display clocks, sampling, scoring and lifecycle; task code sequences phases and computes descriptive session differences.
+After the instructions, participants complete four acquisition trials, rest for 60 seconds, then complete four immediate post-rest trials.
+
+### Trial-Level Flow
+
+A stationary target appears at the top for 2 seconds. It then moves for 15 seconds. The first three trials in each block end with 5 seconds of rest. Responses cannot shorten tracking or rest.
+
+### Controller Logic
+
+There is no adaptive difficulty, feedback reward or randomized factor. Built-in BlockUnit schedules a single phase label in each chronological block. Trial IDs come from PsyFlow. Shared primitive owns pointer/display clocks, sampling, scoring and lifecycle; task code sequences phases and computes descriptive session differences.
 
 Sampling occurs once per display update even for a stationary known mouse. Target command time, actual flip time, cursor observation time, target/cursor software coordinates, validity and invalidation epoch are preserved. Motion is elapsed-time driven. Native public window handlers track mouse motion/leave, deactivation and resize; absent support makes samples missing. A fresh movement establishes pointer validity. Escape aborts tracking; completed rows are preserved, incomplete current trial is not called complete.
 
 ## 3. Configuration Summary
 
-| Group | Values |
-|---|---|
-| Subject info |three-digit ID101-999; never publish participant data |
-| Window |1000x800 software px, gray; no physical calibration |
-| Stimuli |253px orbit radius,25px red target radius,3px white cursor; SimHei text |
-| Timing |0.13rotations/s;2sready;15stracking;5sITI;60srest |
-| Triggers |experiment1/2;ready10;acquisition20/21;retention30/31;rest40;mock driver |
-| Adaptive controller |none |
-| Device metadata |description, mouse hand, acceleration; missing fields flagged |
-| QA/simulation |6trials,0.5stracking/0.25srest, synthetic input; not research timing |
+### a. Subject Info
+
+Enter a three-digit participant ID from 101 to 999. Record mouse description, hand and acceleration setting before collection.
+
+### b. Window Settings
+
+Native presentation uses a 1000 × 800 pixel gray window. Software coordinates do not establish physical calibration.
+
+### c. Stimuli
+
+The ring has a radius of 253 pixels. The red target and white cursor have radii of 25 and 3 pixels. Text uses SimHei. At startup, the task checks that the ring and target match the tracking parameters.
+
+### d. Timing
+
+The target rotates clockwise at 0.13 rotations per second. The schedule comprises 120 seconds of tracking, 16 seconds of preparation, 30 seconds of short breaks and a 60-second rest. These sum to 226 seconds, excluding instructions and software overhead. QA and simulation use six trials with 0.5 seconds of tracking each and 0.25 seconds between blocks.
+
+The mock trigger map uses 1 and 2 for experiment start and end, 10 for preparation, 20 and 21 for acquisition onset and offset, 30 and 31 for post-rest onset and offset, and 40 for each rest.
+
+### Scoring
 
 Scoring uses left-hold time quadrature with valid endpoints and unchanged invalidation epoch. Gaps>100ms are wholly missing. Initial/terminal uncovered intervals are missing; timestamps beyond15s only close the preceding clipped interval. On-target duration divided by15s is an observed lower bound when coverage is incomplete. Also export observed-time proportion, observed/missing durations, coverage, maximum gap and sample count. RMS=sqrt(time-weighted squared distance/observed time). No observed time gives null RMS/observed proportion.
 
 Raw phases include full `tracking_pursuit_samples`; reduced CSV has one row per logical trial. `practice_gain`=acquisition4-acquisition1; `post_rest_change`=retention1-acquisition4 for full-duration on-target proportion. RMS differences reverse subtraction so positive means smaller error. Summaries are null unless both rows coverage>=0.95. A single-session difference does not establish learning or consolidation.
+
+### Data quality (unreleased update, 2026-12-12)
+
+Every reduced row carries `subject_id` and `run_mode`. Native modes are `human`, `qa` and `sim`. Short QA and simulation sessions use acquisition 3 as their last practice trial. Use the run mode together with `synthetic_input` to separate validation data. A human-mode flag alone cannot establish participant provenance. Blank, unknown, unmeasured or default device entries leave `device_metadata_complete` false.
+
+Session differences use the unique acquisition 1, acquisition 4 and retention 1 rows identified by `phase_name` and `trial_ordinal`. An absent, duplicate, aborted or incomplete endpoint suppresses its comparisons. Each endpoint requires finite coverage in [0.95, 1] by default. Invalid metrics suppress only their own differences. The configured ring, target and scoring geometry are checked before trial execution. Historical validation files predate these checks and the new row fields.
 
 ## 4. Methods (for academic publication)
 

@@ -1,4 +1,7 @@
-outputs/
+outputs/*
+!/outputs/.gitkeep
+.mypy_cache/
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/

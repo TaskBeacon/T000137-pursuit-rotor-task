@@ -1,13 +1,15 @@
+from .utils import device_metadata_complete
 from psyflow import StimUnit, next_trial_id, set_trial_context
 
 METRICS=('on_target_duration','on_target_proportion','observed_on_target_proportion','rms_error','coverage',
          'observed_duration','missing_duration','max_gap','sample_count','synthetic_input','actual_elapsed')
 
 def run_trial(win,kb,settings,condition,stim_bank,trigger_runtime,trial_ordinal,block_id):
-    row=dict(trial_id=next_trial_id(),condition=condition,phase_name=condition,trial_ordinal=trial_ordinal,
+    row=dict(subject_id=int(settings.subject_id),run_mode=settings.run_mode,
+             trial_id=next_trial_id(),condition=condition,phase_name=condition,trial_ordinal=trial_ordinal,
              protocol_version=settings.protocol_version,device_description=settings.device_description,
              mouse_hand=settings.mouse_hand,acceleration_setting=settings.acceleration_setting,
-             device_metadata_complete=all(getattr(settings,k)!='operator_not_recorded' for k in ('device_description','mouse_hand','acceleration_setting')))
+             device_metadata_complete=device_metadata_complete(settings))
     target=stim_bank.get('target');target.pos=(0,settings.orbit_radius)
     ready=StimUnit('ready',win,kb,runtime=trigger_runtime).add_stim(stim_bank.get('ring')).add_stim(target).add_stim(stim_bank.get('ready_'+condition))
     set_trial_context(ready,trial_id=row['trial_id'],phase='ready',deadline_s=settings.ready_duration,valid_keys=[],block_id=block_id,condition_id=condition,stim_id='ring+target+ready')
